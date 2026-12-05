@@ -1,0 +1,25 @@
+{{define "sidebar"}}
+    <p class="menu-title">Menu</p>
+    <ul>
+        {{if user.ID}}
+            <li><a href="/">Beranda</a></li>
+            <li><a href="/profil">Profil</a></li>
+            <li><a href="/produk">Produk</a></li>
+            {{/*
+                Menu admin hanya DISEMBUNYIKAN untuk non-admin. Ini hanya soal tampilan;
+                pengamanan sebenarnya ada di middleware RequireRole pada route /admin/users.
+            */}}
+            {{if user.IsAdmin}}
+                <li><a href="/admin/users">Pengguna</a></li>
+            {{end}}
+        {{else}}
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Daftar</a></li>
+        {{end}}
+    </ul>
+    {{if user.ID}}
+    <form method="post" action="/logout" style="padding: 12px 24px">
+        <button type="submit" class="btn btn-sm btn-light">Keluar</button>
+    </form>
+    {{end}}
+{{end}}

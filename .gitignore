@@ -1,0 +1,39 @@
+# Environment (berisi password database)
+.env
+.env.*
+!.env.example
+
+# Hasil build
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+dist/
+tmp/
+
+# Coverage
+coverage.*
+*.coverprofile
+
+# Workspace Go lokal
+go.work
+go.work.sum
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code
+.claude/
+CLAUDE.md

@@ -1,0 +1,36 @@
+{{define "content"}}
+    <h3>{{.Title}}</h3>
+    <p>
+        html/template melihat POSISI placeholder lalu memilih cara escape yang tepat.
+        Buka "View Page Source" di browser untuk melihat hasil escape-nya.
+    </p>
+
+    <table class="table">
+        <tr>
+            <th width="30%">Di dalam teks HTML</th>
+            {{/* < > & " diubah jadi &lt; &gt; &amp; &#34; -> tampil sebagai teks, script tidak jalan */}}
+            <td>{{.Teks}}</td>
+        </tr>
+        <tr>
+            <th>Di dalam atribut</th>
+            {{/* tanda kutip di-escape sehingga tidak bisa "keluar" dari atribut title */}}
+            <td><span title="{{.Teks}}">arahkan kursor ke sini</span></td>
+        </tr>
+        <tr>
+            <th>Di dalam href</th>
+            {{/* URL berskema javascript: dianggap berbahaya dan diganti #ZgotmplZ */}}
+            <td><a href="{{.Link}}">link ini sudah dinetralkan</a></td>
+        </tr>
+        <tr>
+            <th>template.HTML</th>
+            {{/* tipe template.HTML ditampilkan apa adanya: hanya untuk HTML buatan sendiri */}}
+            <td>{{.HTMLAman}}</td>
+        </tr>
+    </table>
+
+    {{/* di dalam <script>, nilai diubah menjadi string JavaScript/JSON yang valid */}}
+    <script>
+        var teks = {{.Teks}};
+        console.log("nilai dari server:", teks);
+    </script>
+{{end}}

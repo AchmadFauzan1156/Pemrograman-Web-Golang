@@ -1,0 +1,12 @@
+{{define "header"}}
+    <span class="brand">Go Class</span>
+    <span class="tagline">Belajar web sederhana dengan Go</span>
+    {{/*
+        "user" adalah fungsi template yang mengembalikan user yang sedang login.
+        with user -> . menjadi user; if .ID -> hanya tampil kalau benar-benar sudah login
+        (user kosong punya ID 0, yang dianggap "salah" oleh if).
+    */}}
+    {{with user}}{{if .ID}}
+        <span class="tagline" style="float: right">{{.Nama}} ({{.Role}})</span>
+    {{end}}{{end}}
+{{end}}

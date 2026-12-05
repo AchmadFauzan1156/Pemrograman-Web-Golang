@@ -1,0 +1,30 @@
+{{/*
+    Komentar template ditulis seperti ini dan tidak ikut terkirim ke browser.
+
+    {{define "nama"}} ... {{end}}  -> memberi nama pada potongan template
+    {{template "nama" .}}          -> memanggil potongan tersebut di sini
+    Titik (.) setelah nama template WAJIB kalau potongan itu butuh data;
+    tanpa titik, nilai . di dalam potongan menjadi nil.
+
+    Layout ini ditulis sekali dan dipakai semua halaman: <head>, header, sidebar, footer sama,
+    hanya blok "content" yang berbeda per halaman.
+*/}}
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{.Title}} - Go Class</title>
+        <!-- CSS diambil dari file statis public/style.css lewat route /static/ -->
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+
+    <body>
+        <header>{{template "header" .}}</header>
+        <aside>{{template "sidebar" .}}</aside>
+        <main>{{template "content" .}}</main>
+        <footer>{{template "footer" .}}</footer>
+    </body>
+</html>
+{{end}}

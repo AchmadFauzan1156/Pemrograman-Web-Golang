@@ -1,0 +1,25 @@
+{{define "content"}}
+    <h3>Daftar Akun</h3>
+    {{if .Error}}<p class="alert">{{.Error}}</p>{{end}}
+
+    <form class="form" method="post" action="/register">
+        <div class="form-group">
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="nama" value="{{.Nama}}" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{.Email}}" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            {{/* minlength hanya bantuan di browser; aturan sebenarnya dicek lagi di service */}}
+            <input type="password" id="password" name="password" minlength="8" class="form-control" required>
+            <p class="form-hint">Minimal 8 karakter.</p>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn">Daftar</button>
+            <a href="/login" class="btn btn-light">Sudah punya akun? Login</a>
+        </div>
+    </form>
+{{end}}

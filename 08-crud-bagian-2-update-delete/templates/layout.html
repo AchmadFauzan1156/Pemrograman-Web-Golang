@@ -1,0 +1,19 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Go Class</title>
+        <!-- CSS disajikan sebagai file statis dari folder public/ -->
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+
+    <body>
+        <header>{{template "header" .}}</header>
+        <aside>{{template "sidebar" .}}</aside>
+        <main>{{template "content" .}}</main>
+        <footer>{{template "footer" .}}</footer>
+    </body>
+</html>
+{{end}}

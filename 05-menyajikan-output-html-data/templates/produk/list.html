@@ -1,0 +1,65 @@
+{{define "content"}}
+    <div class="page-head clearfix">
+        {{/* . di sini adalah struct halamanDaftar, jadi .Title = field Title */}}
+        <h3 class="float-left">{{.Title}}</h3>
+    </div>
+
+    {{/* len = fungsi bawaan untuk menghitung jumlah elemen */}}
+    <p class="muted">{{len .Produk}} produk</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th width="50px">No</th>
+                <th>Nama Produk</th>
+                <th class="num">Harga</th>
+                <th>Stok</th>
+                <th>Keterangan</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+        {{/*
+            {{range $i, $p := .Produk}} mengulang setiap elemen slice:
+              $i = index (mulai 0), $p = elemen saat ini.
+            Di dalam range, nilai . BERGANTI menjadi elemen yang sedang diproses.
+            Untuk mengakses data induk dari dalam loop pakai $, contoh $.Title.
+        */}}
+        {{range $i, $p := .Produk}}
+            <tr>
+                {{/* memanggil fungsi Go buatan sendiri: add_one $i */}}
+                <td>{{add_one $i}}</td>
+                <td><a href="/produk/{{.ID}}">{{.Name}}</a></td>
+                {{/* rupiah .Price -> memanggil func rupiah(n int) dengan argumen .Price */}}
+                <td class="num">{{rupiah .Price}}</td>
+                <td>
+                    {{/*
+                        Perbandingan memakai FUNGSI, bukan operator:
+                        eq (==), ne (!=), lt (<), le (<=), gt (>), ge (>=)
+                        Gabungan kondisi: and, or, not
+                    */}}
+                    {{if gt .Stok 0}}
+                        <span class="badge">{{.Stok}}</span>
+                    {{else}}
+                        <span class="badge badge-habis">habis</span>
+                    {{end}}
+                </td>
+                {{/*
+                    {{if .Ket}} bernilai salah untuk zero value: "", 0, nil, false, slice kosong.
+                    Keterangan produk 1 berisi "<b>lipat</b>" dan akan tampil sebagai TEKS,
+                    karena html/template meng-escape otomatis.
+                */}}
+                <td>{{if .Ket}}{{.Ket}}{{else}}<span class="muted">-</span>{{end}}</td>
+                {{/* method time.Time bisa dipanggil langsung, layout format memakai tanggal acuan Go */}}
+                <td>{{.CreatedAt.Format "2 Jan 2006 15:04"}}</td>
+            </tr>
+        {{else}}
+            {{/* {{else}} di dalam range dijalankan kalau slice kosong atau nil */}}
+            <tr><td colspan="6"><em>Belum ada produk.</em></td></tr>
+        {{end}}
+        </tbody>
+    </table>
+
+    {{/* printf bawaan untuk memformat angka/teks */}}
+    <p class="muted">Dibuka pada halaman: {{printf "%q" .Title}}</p>
+{{end}}

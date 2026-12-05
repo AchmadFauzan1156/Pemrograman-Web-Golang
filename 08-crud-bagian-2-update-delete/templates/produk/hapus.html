@@ -1,0 +1,16 @@
+{{define "content"}}
+    {{/*
+        Halaman konfirmasi: GET hanya MENAMPILKAN detail data yang akan dihapus.
+        Penghapusan baru terjadi ketika tombol ditekan (form POST).
+    */}}
+    <div class="page-head clearfix">
+        <h3 class="float-left">Konfirmasi Hapus</h3>
+    </div>
+
+    <p class="alert">Yakin ingin menghapus produk <b>{{.Name}}</b> ({{rupiah .Price}})?</p>
+
+    <form method="POST" action="/produk/{{.ID}}/hapus">
+        <button type="submit" class="btn btn-danger">Ya, hapus</button>
+        <a href="/produk" class="btn btn-light">Batal</a>
+    </form>
+{{end}}

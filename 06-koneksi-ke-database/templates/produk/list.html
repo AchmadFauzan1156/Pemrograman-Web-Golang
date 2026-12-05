@@ -1,0 +1,35 @@
+{{define "content"}}
+    <div class="page-head clearfix">
+        <h3 class="float-left">Daftar Produk</h3>
+    </div>
+    <p class="muted">Data diambil langsung dari tabel produk di MySQL.</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th width="50px">ID</th>
+                <th>Nama Produk</th>
+                <th class="num">Harga</th>
+                <th>Stok</th>
+                <th>Keterangan</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+        {{range .}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.Name}}</td>
+                <td class="num">{{rupiah .Price}}</td>
+                <td>{{.Stok}}</td>
+                {{/* Keterangan NULL di database sudah diubah jadi "" di Go, jadi cukup dicek kosong/tidak */}}
+                <td>{{if .Ket}}{{.Ket}}{{else}}<span class="muted">(NULL)</span>{{end}}</td>
+                {{/* parseTime=true di DSN membuat kolom TIMESTAMP terbaca sebagai time.Time */}}
+                <td>{{.CreatedAt.Format "2 Jan 2006 15:04"}}</td>
+            </tr>
+        {{else}}
+            <tr><td colspan="6"><em>Tabel produk masih kosong.</em></td></tr>
+        {{end}}
+        </tbody>
+    </table>
+{{end}}

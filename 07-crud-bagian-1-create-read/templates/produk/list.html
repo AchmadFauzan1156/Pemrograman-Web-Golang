@@ -1,0 +1,44 @@
+{{define "content"}}
+    <div class="page-head clearfix">
+        <h3 class="float-left">Daftar Produk</h3>
+        <a href="/produk/form" class="btn float-right">+ Tambah Produk</a>
+    </div>
+
+    {{/* Form pencarian memakai GET: hasilnya URL /produk?q=... yang bisa di-bookmark */}}
+    <form method="get" action="/produk" class="page-head">
+        <input type="text" name="q" value="{{.Q}}" class="form-control" style="display:inline-block;width:280px" placeholder="Cari nama produk...">
+        <button type="submit" class="btn btn-light">Cari</button>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th width="50px">ID</th>
+                <th>Nama Produk</th>
+                <th class="num">Harga</th>
+                <th>Stok</th>
+                <th>Keterangan</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+        {{range .Produk}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td><a href="/produk/{{.ID}}">{{.Name}}</a></td>
+                <td class="num">{{rupiah .Price}}</td>
+                <td>{{.Stok}}</td>
+                <td>{{.Ket}}</td>
+                {{/*
+                    Format waktu Go memakai tanggal acuan Mon Jan 2 15:04:05 MST 2006
+                    (urutan 1-2-3-4-5-6-7: bulan 1, tanggal 2, jam 3/15, menit 4, detik 5, tahun 06, zona -07)
+                      "Jan" / "January" -> nama bulan, "02" -> tanggal 2 digit, "15" -> jam 24
+                */}}
+                <td>{{.CreatedAt.Format "Monday, 2 Jan 2006 (15:04) MST"}}</td>
+            </tr>
+        {{else}}
+            <tr><td colspan="6"><em>Tidak ada produk.</em></td></tr>
+        {{end}}
+        </tbody>
+    </table>
+{{end}}

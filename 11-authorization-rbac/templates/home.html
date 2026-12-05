@@ -1,0 +1,12 @@
+{{define "content"}}
+    <h3>Halo, {{.Nama}}!</h3>
+    <p>
+        Anda login sebagai <b>{{.Email}}</b> dengan role <span class="badge">{{.Role}}</span>.
+    </p>
+    {{/* method IsAdmin bisa dipanggil langsung dari template */}}
+    {{if .IsAdmin}}
+        <p>Sebagai admin, Anda boleh mengubah semua produk dan melihat <a href="/admin/users">daftar pengguna</a>.</p>
+    {{else}}
+        <p>Anda hanya boleh mengubah/menghapus produk milik Anda sendiri.</p>
+    {{end}}
+{{end}}

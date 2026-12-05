@@ -1,0 +1,16 @@
+{{define "sidebar"}}
+    <p class="menu-title">Menu</p>
+    <ul>
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/profil">Profil</a></li>
+        <li><a href="/produk">Produk</a></li>
+    </ul>
+    {{/*
+        Logout lewat form POST, bukan link GET.
+        Aksi yang mengubah keadaan (menghapus session) tidak boleh dipicu GET,
+        karena link bisa terbuka tanpa sengaja (prefetch, gambar dari situs lain, dsb.).
+    */}}
+    <form method="post" action="/logout" style="padding: 12px 24px">
+        <button type="submit" class="btn btn-sm btn-light">Keluar</button>
+    </form>
+{{end}}
